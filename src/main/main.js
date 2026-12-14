@@ -87,9 +87,10 @@ ipcMain.handle('start-server', async (event, port) => {
     }
     
     chatServer = new ChatServer(port || 3000);
-    chatServer.start();
-    return { success: true, port: port || 3000 };
+    const actualPort = await chatServer.start();
+    return { success: true, port: actualPort };
   } catch (error) {
+    chatServer = null;  // so the user can try again
     console.error('Error starting server:', error);
     return { success: false, error: error.message };
   }

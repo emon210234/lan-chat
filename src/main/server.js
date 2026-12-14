@@ -86,9 +86,22 @@ class ChatServer {
       });
     });
 
-    // Start the server
-    this.httpServer.listen(this.port, () => {
-      console.log(`🚀 Chat server running on port ${this.port}`);
+    // Start the server. Resolves with the real port (useful when port is 0),
+    // rejects with a clear message instead of crashing if the port is taken.
+    return new Promise((resolve, reject) => {
+      this.httpServer.once('error', (error) => {
+        if (error.code === 'EADDRINUSE') {
+          reject(new Error(`Port ${this.port} is already in use. Is another chat server running?`));
+        } else {
+          reject(error);
+        }
+      });
+
+      this.httpServer.listen(this.port, () => {
+        this.port = this.httpServer.address().port;
+        console.log(`🚀 Chat server running on port ${this.port}`);
+        resolve(this.port);
+      });
     });
   }
 
