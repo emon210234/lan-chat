@@ -23,7 +23,11 @@ function createWindow() {
   });
 
   mainWindow.loadFile(RENDERER_PATH);
-  mainWindow.webContents.openDevTools();
+
+  // DevTools only when asked for: LANCHAT_DEBUG=1 or `npm start -- --debug`
+  if (process.env.LANCHAT_DEBUG === '1' || process.argv.includes('--debug')) {
+    mainWindow.webContents.openDevTools();
+  }
 }
 
 // Initialize data file
