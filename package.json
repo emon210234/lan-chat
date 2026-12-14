@@ -1,7 +1,8 @@
 {
-  "name": "discord-clone",
+  "name": "lan-chat",
+  "productName": "LAN Chat",
   "version": "1.0.0",
-  "description": "",
+  "description": "Desktop chat for a local network: one person hosts, everyone else joins by address. Built with Electron and Socket.IO.",
   "main": "src/main/main.js",
   "directories": {
     "doc": "docs"
@@ -12,16 +13,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/emon210234/discord-clone.git"
+    "url": "git+https://github.com/emon210234/lan-chat.git"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/emon210234/discord-clone/issues"
+    "url": "https://github.com/emon210234/lan-chat/issues"
   },
-  "homepage": "https://github.com/emon210234/discord-clone#readme",
+  "homepage": "https://github.com/emon210234/lan-chat#readme",
   "devDependencies": {
     "electron": "^40.0.0"
   },
