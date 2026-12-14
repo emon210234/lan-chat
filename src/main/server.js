@@ -46,11 +46,9 @@ class ChatServer {
         this.io.emit('user-joined', {
           username,
           userId: socket.id,
-          totalUsers: this.users.size
+          totalUsers: this.users.size,
+          users: Array.from(this.users.values())
         });
-        
-        // Send current user list to the new user
-        socket.emit('user-list', Array.from(this.users.values()));
       });
 
       // Handle incoming messages
@@ -75,13 +73,14 @@ class ChatServer {
       // Handle disconnection
       socket.on('disconnect', () => {
         const username = this.users.get(socket.id);
-        this.users.delete(socket.id);
+        if (!this.users.delete(socket.id)) return; // never joined, nothing to announce
         console.log(`👋 ${username} disconnected`);
         
         // Notify everyone a user left
         this.io.emit('user-left', {
           username,
-          totalUsers: this.users.size
+          totalUsers: this.users.size,
+          users: Array.from(this.users.values())
         });
       });
     });

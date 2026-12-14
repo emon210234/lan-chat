@@ -156,6 +156,18 @@ body {
   font-weight: 600;
 }
 
+.user-list {
+  background: #2f3136;
+  padding: 6px 20px;
+  font-size: 12px;
+  color: #b9bbbe;
+  border-bottom: 1px solid #202225;
+}
+
+.user-list:empty {
+  display: none;
+}
+
 .disconnect-btn {
   padding: 8px 15px;
   background: #ed4245;

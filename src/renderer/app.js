@@ -15,6 +15,7 @@ const sendButton = document.getElementById('sendButton');
 const messagesContainer = document.getElementById('messages');
 const clearButton = document.getElementById('clearButton');
 const userCount = document.getElementById('userCount');
+const userList = document.getElementById('userList');
 
 let messageIdCounter = 1;
 let isNetworkMode = false;
@@ -57,8 +58,9 @@ function showStatus(message, type = 'info') {
   }, 5000);
 }
 
-function updateUserCount(count) {
+function updateUserCount(count, users = []) {
   userCount.textContent = `${count} user${count !== 1 ? 's' : ''} online`;
+  userList.textContent = users.length ? `Online: ${users.join(', ')}` : '';
 }
 
 // ============================================
@@ -244,13 +246,13 @@ chatClient.onMessage((message) => {
 chatClient.onUserJoined((data) => {
   displayMessage('System', `${data.username} joined the chat`, 
                  new Date().toISOString(), true);
-  updateUserCount(data.totalUsers);
+  updateUserCount(data.totalUsers, data.users);
 });
 
 chatClient.onUserLeft((data) => {
   displayMessage('System', `${data.username} left the chat`, 
                  new Date().toISOString(), true);
-  updateUserCount(data.totalUsers);
+  updateUserCount(data.totalUsers, data.users);
 });
 
 chatClient.onConnected(() => {
