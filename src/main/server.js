@@ -106,7 +106,7 @@ class ChatServer {
 
   stop() {
     if (this.httpServer) {
-      this.httpServer.close();
+      this.io.close(); // disconnects every client, then closes the HTTP server
       console.log('🛑 Chat server stopped');
     }
   }
