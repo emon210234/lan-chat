@@ -3,6 +3,7 @@ const http = require('http');
 
 const MAX_MESSAGE_LENGTH = 2000;
 const MAX_USERNAME_LENGTH = 32;
+const APP_ORIGIN = 'file://'; // the app's own page is loaded from disk
 
 class ChatServer {
   constructor(port = 3000) {
@@ -19,8 +20,14 @@ class ChatServer {
     // Attach Socket.IO to the HTTP server
     this.io = new Server(this.httpServer, {
       cors: {
-        origin: '*', // Allow all origins (for development)
+        origin: APP_ORIGIN,
         methods: ['GET', 'POST']
+      },
+      // Refuse browser pages from other sites. Electron's file:// page sends
+      // Origin "file://" (WebSocket) or none (polling); Node clients send none.
+      allowRequest: (req, callback) => {
+        const origin = req.headers.origin;
+        callback(null, !origin || origin === APP_ORIGIN);
       }
     });
 
