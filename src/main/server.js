@@ -1,6 +1,9 @@
 const { Server } = require('socket.io');
 const http = require('http');
 
+const MAX_MESSAGE_LENGTH = 2000;
+const MAX_USERNAME_LENGTH = 32;
+
 class ChatServer {
   constructor(port = 3000) {
     this.port = port;
@@ -26,7 +29,9 @@ class ChatServer {
       console.log('🔌 New user connected:', socket.id);
 
       // Handle user joining with username
-      socket.on('user-join', (username) => {
+      socket.on('user-join', (name) => {
+        // Never trust what clients send: force a short, non-empty string
+        const username = String(name ?? '').trim().slice(0, MAX_USERNAME_LENGTH) || 'Anonymous';
         this.users.set(socket.id, username);
         console.log(`👤 ${username} joined (${socket.id})`);
         
@@ -43,14 +48,19 @@ class ChatServer {
 
       // Handle incoming messages
       socket.on('send-message', (message) => {
+        // Ignore anything that isn't a non-empty text message, and cap its length
+        if (typeof message?.text !== 'string') return;
+        const text = message.text.trim().slice(0, MAX_MESSAGE_LENGTH);
+        if (text === '') return;
+
         const username = this.users.get(socket.id) || 'Anonymous';
-        console.log(`💬 ${username}: ${message.text}`);
-        
+        console.log(`💬 ${username}: ${text}`);
+
         // Broadcast to ALL users (including sender)
         this.io.emit('new-message', {
           id: Date.now(),
           username,
-          text: message.text,
+          text,
           timestamp: new Date().toISOString()
         });
       });
