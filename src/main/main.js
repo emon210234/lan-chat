@@ -24,8 +24,8 @@ function createWindow() {
 
   mainWindow.loadFile(RENDERER_PATH);
 
-  // DevTools only when asked for: LANCHAT_DEBUG=1 or `npm start -- --debug`
-  if (process.env.LANCHAT_DEBUG === '1' || process.argv.includes('--debug')) {
+  // DevTools only when asked for, e.g. `LANCHAT_DEBUG=1 npm start`
+  if (process.env.LANCHAT_DEBUG === '1') {
     mainWindow.webContents.openDevTools();
   }
 }
